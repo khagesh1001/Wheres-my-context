@@ -10,3 +10,4 @@ unstructured
 unstructured[pdf]
 langchain-unstructured
 langchain-text-splitters
+pypdf
