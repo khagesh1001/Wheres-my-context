@@ -36,7 +36,7 @@ embedding = HuggingFaceEmbeddings()
 #llm = ChatGroq(model = "openai/gpt-oss-20b", temperature=0.0)
 
 # processing file to db
-def process_file_to_chromaDB(file_name, db_dir):
+def process_file_to_chromaDB(file_name):
     loader = UnstructuredFileLoader(file_name)
     documents = loader.load()
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap = 500)
