@@ -39,6 +39,11 @@ llm = ChatGroq(
 
 file_path = os.path.dirname(os.path.abspath((__file__)))
 
+# Dedicated ChromaDB directory
+chroma_path = os.path.join(file_path, "chroma_db")
+
+os.makedirs(chroma_path, exist_ok=True)
+
 #loading embedding model
 embedding = HuggingFaceEmbeddings()
 
@@ -53,12 +58,12 @@ def process_file_to_chromaDB(file_name):
         raise ValueError("No readable content found in PDF.")
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap = 500)
     text_chunk = text_splitter.split_documents(documents)
-    vector_db = Chroma.from_documents(documents=text_chunk, persist_directory=file_path,embedding=embedding)
+    vector_db = Chroma.from_documents(documents=text_chunk, persist_directory=chroma_path,embedding=embedding)
     return 0
 
 # 
 def answer_question(user_query):
-    vector_db = Chroma(persist_directory=file_path,embedding_function=embedding)
+    vector_db = Chroma(persist_directory=chroma_path,embedding_function=embedding)
     retriever = vector_db.as_retriever()
     prompt_template = """
     You are a helpful AI assistant that answers questions
